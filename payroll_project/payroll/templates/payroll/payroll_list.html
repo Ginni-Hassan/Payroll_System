@@ -1,0 +1,33 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Payroll List | Payroll Manager{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Payroll List</h1>
+    <p><a class="btn" href="{% url 'payroll_register' %}">+ Register New Payroll</a></p>
+
+    {% if payrolls %}
+    <table>
+        <thead>
+            <tr>
+                <th>Payroll Name</th>
+                <th>Dep name</th>
+                <th>Phone</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payrolls %}
+            <tr>
+                <td>{{ p.payroll_name }}</td>
+                <td>{{ p.dep_name }}</td>
+                <td>{{ p.phone }}</td>
+                <td>{{ p.salary }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No payroll records yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

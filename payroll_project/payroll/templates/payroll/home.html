@@ -1,0 +1,28 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Home | Payroll Manager{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Welcome to the Payroll Management App</h1>
+    <p>This app lets you register payroll entries, view the payroll list, and manage contact submissions.</p>
+
+    <div class="stat-grid">
+        <div class="stat-box">
+            <div class="num">{{ payroll_count }}</div>
+            <div>Payroll Records</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">{{ contact_count }}</div>
+            <div>Contact Submissions</div>
+        </div>
+    </div>
+
+    <p style="margin-top:20px;">
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'payroll_register' %}">Register Payroll</a>
+            <a class="btn" href="{% url 'payroll_list' %}">View Payroll List</a>
+        {% else %}
+            <a class="btn" href="{% url 'login' %}">Log in to get started</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

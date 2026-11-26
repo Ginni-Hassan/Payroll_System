@@ -1,0 +1,51 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Contact | Payroll Manager{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Contact</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="id_first_name">FNAME</label>
+        {{ form.first_name }}
+
+        <label for="id_last_name">LNAME</label>
+        {{ form.last_name }}
+
+        <label for="id_contact_number">Contact number</label>
+        {{ form.contact_number }}
+
+        <label for="id_email">Email</label>
+        {{ form.email }}
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Submitted Contacts</h2>
+    {% if contacts %}
+    <table>
+        <thead>
+            <tr>
+                <th>FNAME</th>
+                <th>LNAME</th>
+                <th>Contact number</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in contacts %}
+            <tr>
+                <td>{{ c.first_name }}</td>
+                <td>{{ c.last_name }}</td>
+                <td>{{ c.contact_number }}</td>
+                <td>{{ c.email }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No contacts submitted yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

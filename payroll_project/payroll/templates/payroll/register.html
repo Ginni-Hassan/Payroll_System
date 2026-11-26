@@ -1,0 +1,23 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Register Payroll | Payroll Manager{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Register Payroll</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="id_payroll_name">Payroll Name</label>
+        {{ form.payroll_name }}
+
+        <label for="id_dep_name">Dep name</label>
+        {{ form.dep_name }}
+
+        <label for="id_phone">Phone</label>
+        {{ form.phone }}
+
+        <label for="id_salary">Salary</label>
+        {{ form.salary }}
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+{% endblock %}
